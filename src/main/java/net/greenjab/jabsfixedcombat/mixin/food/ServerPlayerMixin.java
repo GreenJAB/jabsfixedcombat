@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.NonNull;
@@ -51,6 +52,7 @@ public abstract class ServerPlayerMixin extends Player {
         if (!JabsFixedCombat.gameRules.use_stamina) return;
         ServerPlayer SPE = (ServerPlayer) (Object)this;
         if (SPE.isBlocking()) SPE.causeFoodExhaustion(0.03f);
+        if (SPE.isUsingItem() && SPE.getUseItem().is(Items.BOW)) SPE.causeFoodExhaustion(0.03f);
     }
 
     @ModifyConstant(method = "jumpFromGround", constant = @Constant(floatValue = 0.05f))

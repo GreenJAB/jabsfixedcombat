@@ -46,7 +46,7 @@ public class TextureModificationRegistry {
                     JsonObject model = root.getAsJsonObject("model");
                     if (model == null) return;
 
-                    if (!model.has("type") || !model.get("type").getAsString().equals("minecraft:select")) return;
+                    if (!model.has("type") || !model.get("type").getAsString().contains("select")) return;
 
                     JsonArray cases = model.getAsJsonArray("cases");
                     if (cases == null || cases.isEmpty()) return;
@@ -59,7 +59,7 @@ public class TextureModificationRegistry {
                         for (Map.Entry<String, JsonElement> entry : e2.entrySet()) {
                             if (entry.getValue().isJsonObject()) {
                                 JsonObject A = entry.getValue().getAsJsonObject();
-                                if (A != null && A.has("type") || A.get("type").getAsString().equals("minecraft:model")) {
+                                if (A != null && A.has("type") || A.get("type").getAsString().contains("model")) {
                                     String B = A.get("model").getAsString();
                                     A.remove("type");
                                     A.remove("model");
@@ -83,7 +83,7 @@ public class TextureModificationRegistry {
 
                     JsonObject fallback = model.getAsJsonObject("fallback");
                     if (fallback != null && !fallback.isEmpty()) {
-                        if (fallback.has("type") || fallback.get("type").getAsString().equals("minecraft:model")) {
+                        if (fallback.has("type") || fallback.get("type").getAsString().contains("model")) {
                             String B = fallback.get("model").getAsString();
                             fallback.remove("type");
                             fallback.remove("model");
