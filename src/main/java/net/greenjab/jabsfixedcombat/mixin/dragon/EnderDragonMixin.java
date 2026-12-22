@@ -77,21 +77,20 @@ public abstract class EnderDragonMixin {
         return original;
     }
 
-    @ModifyConstant(method = "aiStep", constant = @Constant(doubleValue = 4.0))
-    private double smallerAttack(double constant){
-        return 2.0;
-    }
-    @ModifyArg(method = "aiStep", at = @At(
+    @WrapOperation(method = "aiStep", at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/server/level/ServerLevel;getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;", ordinal = 2), index = 1)
-    private AABB smallerAttack2(AABB box){
-        return box.deflate(1);
+            target = "Lnet/minecraft/world/phys/AABB;inflate(DDD)Lnet/minecraft/world/phys/AABB;"
+    ))
+    private AABB smallerAttack(AABB instance, double xAdd, double yAdd, double zAdd, Operation<AABB> original){
+        return original.call(instance, 0.0, 1.0, 0.0);
     }
-    @ModifyArg(method = "aiStep", at = @At(
+
+    @WrapOperation(method = "aiStep", at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/server/level/ServerLevel;getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;", ordinal = 3), index = 1)
-    private AABB smallerAttack3(AABB box){
-        return box.deflate(1);
+            target = "Lnet/minecraft/world/phys/AABB;inflate(D)Lnet/minecraft/world/phys/AABB;"
+    ))
+    private AABB smallerAttack2(AABB instance, double amountToAddInAllDirections, Operation<AABB> original){
+        return original.call(instance, -1.0);
     }
 
     @Inject(method = "hurt(Lnet/minecraft/server/level/ServerLevel;Ljava/util/List;)V", at = @At(value = "HEAD"), cancellable = true)

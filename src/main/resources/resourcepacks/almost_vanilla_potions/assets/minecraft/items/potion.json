@@ -447,6 +447,15 @@
       },
       {
         "when": [
+          {"potion": "minecraft:wind_charged"}
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/potions/wind_charged"
+        }
+      },
+      {
+        "when": [
           {"potion": "jabsfixedcombat:blindness"}
         ],
         "model": {
