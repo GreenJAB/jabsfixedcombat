@@ -57,6 +57,7 @@
     "food.ServerPlayerMixin",
     "mobs.AbstractSkeletonMixin",
     "mobs.ArmorStandMixin",
+    "mobs.BreakDoorGoalMixin",
     "mobs.CaveSpiderMixin",
     "mobs.CreakingHeartBlockEntityMixin",
     "mobs.CreakingHeartBlockMixin",
