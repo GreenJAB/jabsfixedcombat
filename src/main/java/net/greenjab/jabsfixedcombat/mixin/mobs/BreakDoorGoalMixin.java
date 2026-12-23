@@ -28,7 +28,7 @@ public abstract class BreakDoorGoalMixin extends DoorInteractGoal {
                 if (door.is(BlockTags.WOODEN_DOORS)) return;
             }
             if (mob.getMainHandItem().is(ItemTags.PICKAXES)) {
-                if (Blocks.COPPER_DOOR.asList().contains(door.getBlock())) return;
+                if (door.getBlock().toString().toLowerCase().contains("copper")) return;
             }
         }
         cir.setReturnValue(false);
